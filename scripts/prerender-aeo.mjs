@@ -62,9 +62,15 @@ export async function generateAeoPages(dist="dist",source="src/lib/aeo-content.j
   const categories=JSON.parse(await readFile("src/features/products/data/productCatalogCategories.json","utf8"));
   await mkdir(join(dist,"products"),{recursive:true});
   await writeFile(join(dist,"products","index.html"),renderPublicHtml(template,copy.catalog,"/products",categories));
+  for(const [route,page] of Object.entries(copy.supportPages)){
+    if(!/^[a-z-]+$/.test(route)||routes.has("/"+route))throw new Error("Invalid or duplicate public support route");
+    const folder=join(dist,route);
+    await mkdir(folder,{recursive:true});
+    await writeFile(join(folder,"index.html"),renderPublicHtml(template,page,"/"+route));
+  }
   await writeFile(join(dist,"index.html"),renderPublicHtml(template,copy.home,"/"));
   await writeFile(join(dist,"spa.html"),template.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/,""));
   await writeFile(join(dist,"404.html"),'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,follow"><title>Page not found | LOUREX</title></head><body><main><h1>Page not found</h1><p>The requested page does not exist.</p><a href="/">LOUREX home</a> · <a href="/products">Product catalog</a></main></body></html>');
-  console.log("Generated "+(routes.size*locales.length+2)+" static public pages, SPA fallback and 404 document");
+  console.log("Generated "+(routes.size*locales.length+Object.keys(copy.supportPages).length+2)+" static public pages, SPA fallback and 404 document");
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)await generateAeoPages();
