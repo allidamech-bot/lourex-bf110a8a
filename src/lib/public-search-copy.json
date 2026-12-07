@@ -108,5 +108,127 @@
         "ar": "توريد السلع الاستهلاكية بالجملة من تركيا"
       }
     ]
+  },
+  "supportPages": {
+    "faq": {
+      "h1En": "LOUREX FAQ",
+      "titleEn": "LOUREX FAQ | Products, sourcing and purchase requests",
+      "introEn": "LOUREX coordinates international sourcing for importers, wholesalers and distributors. Learn which product categories we cover and how we review purchase requests.",
+      "links": [
+        {
+          "to": "/guidelines",
+          "en": "How purchase requests work"
+        },
+        {
+          "to": "/products",
+          "en": "Explore the product catalog"
+        }
+      ]
+    },
+    "request": {
+      "h1En": "Submit an execution-ready purchase request",
+      "titleEn": "Submit a Purchase Request | LOUREX",
+      "introEn": "Submit a purchase request for sourcing, import or export. Include the product or specifications, quantities and destination so the LOUREX team can review the requirement.",
+      "links": [
+        {
+          "to": "/guidelines",
+          "en": "Read the sourcing guidelines"
+        },
+        {
+          "to": "/wholesale-rfq-checklist",
+          "en": "Prepare your purchase requirements"
+        }
+      ]
+    },
+    "privacy": {
+      "h1En": "Privacy Policy",
+      "titleEn": "Privacy Policy | LOUREX",
+      "introEn": "LOUREX stores account and operational data to support sourcing, execution, compliance and customer service.",
+      "links": [
+        {
+          "to": "/terms",
+          "en": "Terms of Service"
+        },
+        {
+          "to": "/contact",
+          "en": "Contact LOUREX"
+        }
+      ]
+    },
+    "terms": {
+      "h1En": "Terms of Service",
+      "titleEn": "Terms of Service | LOUREX",
+      "introEn": "Review the terms for using LOUREX and providing accurate operational information on the platform.",
+      "links": [
+        {
+          "to": "/privacy",
+          "en": "Privacy Policy"
+        },
+        {
+          "to": "/contact",
+          "en": "Contact LOUREX"
+        }
+      ]
+    },
+    "guidelines": {
+      "h1En": "Your next step starts with clarity.",
+      "titleEn": "Sourcing Guidelines | LOUREX",
+      "introEn": "A practical guide to preparing and submitting a sourcing request and following up with LOUREX.",
+      "links": [
+        {
+          "to": "/request",
+          "en": "Submit a sourcing request"
+        },
+        {
+          "to": "/wholesale-rfq-checklist",
+          "en": "Read the wholesale RFQ checklist"
+        }
+      ]
+    },
+    "about": {
+      "h1En": "Connecting trade with confidence.",
+      "titleEn": "About Our Trading & Sourcing Company | LOUREX",
+      "introEn": "LOUREX TRADING AND SOURCING coordinates international sourcing for importers, wholesalers and distributors, including food, FMCG and other commercial products. Business buyers can submit purchase requirements, coordinate supplier discussions and follow agreed orders.",
+      "links": [
+        {
+          "to": "/about-lourex",
+          "en": "LOUREX company profile"
+        },
+        {
+          "to": "/food-products-sourcing",
+          "en": "Food products sourcing"
+        }
+      ]
+    },
+    "why-lourex": {
+      "h1En": "Why Lourex",
+      "titleEn": "Why Choose LOUREX | Sourcing Coordination",
+      "introEn": "See how LOUREX coordinates sourcing requests and provides operational tracking and visibility for business buyers.",
+      "links": [
+        {
+          "to": "/guidelines",
+          "en": "How sourcing works"
+        },
+        {
+          "to": "/contact",
+          "en": "Contact LOUREX"
+        }
+      ]
+    },
+    "contact": {
+      "h1En": "Contact the Lourex team",
+      "titleEn": "Contact LOUREX | Trading & Sourcing Inquiries",
+      "introEn": "For operational inquiries, request follow-up, or cross-team coordination, send us a message and the Lourex team will reply promptly.",
+      "links": [
+        {
+          "to": "/request",
+          "en": "Submit a purchase request"
+        },
+        {
+          "to": "/about-lourex",
+          "en": "About LOUREX"
+        }
+      ]
+    }
   }
 }

@@ -65,3 +65,30 @@ test("fails closed for a changed template or unsafe route", () => {
  test("all Arabic and Turkish AEO URLs have unique canonicals, reciprocal hreflang, and matching route configuration",()=>{for(const [kind,page] of Object.entries(source.pages)){for(const lang of ["en","ar","tr"]){const path=lang==="en"?page.path:"/"+lang+page.path;const html=renderAeoHtml(template,kind,source,lang);assert.ok(html.includes(`lang="${lang}"`));assert.ok(html.includes(`rel="canonical" href="https://www.lou-rex.com${path}"`));assert.equal((html.match(/hreflang=/g)||[]).length,4);for(const other of ["en","ar","tr"])assert.ok(html.includes(`hreflang="${other}" href="https://www.lou-rex.com${other==="en"?"":"/"+other}${page.path}"`));assert.ok(config.routes.some(route=>route.src===path+"/?"&&route.dest===path+"/index.html"));assert.ok(sitemap.includes("https://www.lou-rex.com"+path+"</loc>"));}}});
 
 test("buyer guides provide matching localized substantive sections in raw HTML",()=>{for(const [kind,sections] of Object.entries(source.guides)){for(const lang of ["en","ar","tr"]){const html=renderAeoHtml(template,kind,source,lang);assert.equal(sections.length,4);for(const section of sections){const escape=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]);assert.ok(html.includes(escape(section[lang][0])));assert.ok(html.includes(escape(section[lang][1])));}}}});
+
+test("sitemap support pages render unique substantive HTML without redirecting private routes", async () => {
+  const temp = await mkdtemp(join(tmpdir(), "rex-public-support-"));
+  try {
+    await writeFile(join(temp, "index.html"), template);
+    await generateAeoPages(temp);
+    const support = JSON.parse(await readFile("src/lib/public-search-copy.json", "utf8")).supportPages;
+    const routes = Object.keys(support);
+    assert.deepEqual(routes.toSorted(), ["about", "contact", "faq", "guidelines", "privacy", "request", "terms", "why-lourex"]);
+    const v = config.routes.find(x => x.dest === "/$1/index.html");
+    const titles = new Set();
+    for (const [route, page] of Object.entries(support)) {
+      const content = await readFile(join(temp, route, "index.html"), "utf8");
+      assert.match("/"+route, new RegExp("^"+v.src+"$"));
+      assert.ok(sitemap.includes("https://www.lou-rex.com/"+route+"</loc>"));
+      assert.ok(content.includes('rel="canonical" href="https://www.lou-rex.com/'+route+'"'));
+      assert.equal((content.match(/<h1\b/g)||[]).length, 1);
+      assert.ok(content.includes(page.h1En));
+      assert.ok(content.includes(page.introEn));
+      assert.ok(!content.includes('<div class="lrx-boot"'));
+      assert.ok(content.includes('<script type="module"'));
+      titles.add(content.match(/<title>(.*?)<\/title>/)[1]);
+    }
+    assert.equal(titles.size, routes.length);
+    for (const path of ["/auth", "/admin", "/profile", "/track", "/dashboard", "/customer-portal"]) assert.doesNotMatch(path, new RegExp("^"+v.src+"$"));
+  } finally { await rm(temp,{recursive:true,force:true}); }
+});

@@ -177,7 +177,11 @@
       "dest": "/tr/wholesale-rfq-checklist/index.html"
     },
     {
-      "src": "/(about|faq|privacy|terms|guidelines|why-lourex|contact|request|smart-rfq|track|auth|profile|admin)/?",
+      "src": "/(about|faq|privacy|terms|guidelines|why-lourex|contact|request)/?",
+      "dest": "/$1/index.html"
+    },
+    {
+      "src": "/(smart-rfq|track|auth|profile|admin)/?",
       "dest": "/spa.html"
     },
     {
